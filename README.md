@@ -1,40 +1,61 @@
-# Network Identity Changer
+# Xfinity Bypass Pause on PC — Unpause Internet & Resume WiFi Access
 
-A Windows utility for changing MAC addresses and hostname to resolve network connectivity issues.
+[![Python](https://img.shields.io/badge/Python-3.6%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-## Features
+Bypass Xfinity WiFi pause on your PC by changing your network identity. This tool randomizes your MAC address and hostname so your router sees your computer as a brand new device — instantly unpausing your internet connection.
 
-- **MAC Address Spoofing**: Randomizes network adapter MAC addresses
-- **Hostname Change**: Generates random Windows-style computer names
-- **Administrator Privileges**: Auto-elevation for required permissions
-- **Active Adapter Detection**: Targets only active physical network adapters
-- **Registry Modification**: Direct Windows registry manipulation for MAC changes
+## How It Works
 
-## Requirements
+When Xfinity pauses your device, it identifies your PC by its **MAC address** and **hostname**. This script changes both, making your computer appear as a completely new device on the network.
 
-- Windows operating system
-- Administrator privileges
+1. Detects all active physical network adapters
+2. Generates and applies a random MAC address via Windows Registry
+3. Restarts each adapter to apply the new MAC
+4. Randomizes the computer hostname
+5. Your PC reconnects as a new device — pause bypassed
+
+## Quick Start
+
+### Prerequisites
+
+- Windows 10 / 11
 - Python 3.6 or higher
+- Administrator privileges
 
-## Usage
-
-1. Run the script as administrator
-2. The utility will automatically detect active network adapters
-3. MAC addresses will be randomized for all active adapters
-4. Computer hostname will be changed to a random name
-5. Restart your computer to complete the process
+### Run
 
 ```bash
 python network_identity_changer.py
 ```
 
-## Technical Details
+The script auto-elevates to administrator if needed. After completion, **restart your PC** and reconnect to WiFi.
 
-- Uses Windows PowerShell commands for adapter management
-- Modifies registry entries for MAC address changes
-- Generates locally administered MAC addresses for compatibility
-- Creates random DESKTOP-style hostnames
+## Features
 
-## Security Notice
+| Feature | Description |
+|---|---|
+| MAC Address Spoofing | Randomizes MAC on all active physical adapters |
+| Hostname Randomization | Generates a new DESKTOP-XXXXXXX style PC name |
+| Auto Admin Elevation | Requests administrator privileges automatically |
+| Adapter Auto-Detection | Finds and targets only active network interfaces |
+| Registry-Level Changes | Modifies Windows Registry for persistent MAC changes |
 
-This tool modifies system network configuration. Use responsibly and ensure you understand the implications of changing network identifiers.
+## FAQ
+
+### Does this work with Xfinity xFi parental controls?
+Yes. Xfinity xFi identifies devices by MAC address and hostname. Changing both makes your PC appear as a new unpaused device.
+
+### Do I need to restart my computer?
+Yes. The hostname change requires a full system restart. The MAC address change takes effect after the adapter restarts (handled automatically).
+
+### Will this work on WiFi and Ethernet?
+Yes. The script detects and modifies all active physical network adapters including WiFi and Ethernet.
+
+### Is this permanent?
+The MAC address change persists until you change it again or reset the adapter driver. The hostname change is permanent until manually changed.
+
+## Disclaimer
+
+This tool modifies system network configuration. Use it responsibly and in compliance with your network administrator's policies and applicable terms of service.
