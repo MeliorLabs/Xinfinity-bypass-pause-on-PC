@@ -107,7 +107,7 @@ def main():
         print("[!] This script requires Administrator privileges!")
         print("Attempting to elevate privileges...")
         ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, " ".join(sys.argv), None, 1)
-        sys.exit()
+        
 
     print("==================================================")
     print("      Deep PC change for Network Unpause Issue     ")
