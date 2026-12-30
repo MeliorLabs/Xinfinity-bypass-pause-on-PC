@@ -102,12 +102,9 @@ def generate_random_hostname():
     random_suffix = ''.join(random.choices(string.ascii_uppercase + string.digits, k=7))
     return f"DESKTOP-{random_suffix}"
 
-def main():
-    if not is_admin():
-        print("[!] This script requires Administrator privileges!")
-        print("Attempting to elevate privileges...")
-        ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, " ".join(sys.argv), None, 1)
-        sys.exit()
+if not is_admin():
+    print("[!] Not running as Administrator.")
+    print("[!] Continuing without Administrator privileges.")
 
     print("==================================================")
     print("      Deep PC change for Network Unpause Issue     ")
